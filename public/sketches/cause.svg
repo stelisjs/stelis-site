@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="672" height="260" viewBox="0 0 672 260" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle">
+  <rect x="2" y="2" width="668" height="256" rx="12" fill="none" stroke="#9a9a9a" stroke-width="2" stroke-dasharray="8 8"/>
+  <text x="336" y="122" font-size="18" fill="#6b6b6b">sketches/cause.svg</text>
+  <text x="336" y="152" font-size="14" fill="#9a9a9a">a chain of log entries, each pointing at the entry that caused it</text>
+</svg>
