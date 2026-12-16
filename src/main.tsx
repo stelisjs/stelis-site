@@ -1,13 +1,13 @@
 import { createRoot } from "react-dom/client";
-import { Architecture } from "./Architecture.tsx";
+import { Contact } from "./Contact.tsx";
 import { GettingStarted } from "./GettingStarted.tsx";
 import { Home } from "./Home.tsx";
 import "./site.css";
 
 const pages = {
   home: Home,
-  architecture: Architecture,
   "getting-started": GettingStarted,
+  contact: Contact,
 };
 
 const root = document.getElementById("root")!;

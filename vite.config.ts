@@ -20,8 +20,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         index: join(root, "index.html"),
-        architecture: join(root, "architecture.html"),
         "getting-started": join(root, "getting-started.html"),
+        contact: join(root, "contact.html"),
         ...Object.fromEntries(
           examples.map((name) => [
             `examples/${name}`,

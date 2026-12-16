@@ -1,21 +1,23 @@
 import { Examples } from "./Examples.tsx";
 import { Layout } from "./Layout.tsx";
-import { Sketch } from "./Sketch.tsx";
+import { LogFlow } from "./sketch/LogFlow.tsx";
+import { Machines } from "./sketch/Machines.tsx";
 
 export function Home() {
   return (
     <Layout
       page="home"
       sections={[
+        ["how-it-works", "How it works"],
         ["examples", "Examples"],
         ["features", "Features"],
-        ["architecture", "Architecture"],
+        ["agent-ready", "Agent ready"],
         ["status", "Status"],
       ]}
     >
       <h1>Stelis</h1>
       <p className="lede">
-        Stelis is a TypeScript framework for building apps and workflows with
+        Stelis is an open-source framework for building apps and workflows with
         event sourcing.
       </p>
       <p>
@@ -38,8 +40,16 @@ export function Home() {
         is the source of truth and your working copy is derived from it.
       </p>
 
+      <section id="how-it-works">
+        <h2>How it works</h2>
+        <LogFlow />
+
+        <h3>Control where commands are handled</h3>
+        <Machines />
+      </section>
+
       <section id="examples">
-        <h2>What you can build</h2>
+        <h2>Examples of what you can build</h2>
         <Examples />
       </section>
 
@@ -85,87 +95,57 @@ export function Home() {
             <strong>Plugins hook outside systems such as Discord into the app</strong>{" "}
             using the same commands and events architecture.
           </li>
+          <li>
+            <strong>Stelis is built with TypeScript</strong>, but it is easy to
+            port to other languages if the architecture proves to be useful.
+          </li>
         </ul>
       </section>
 
-      <section id="architecture">
-        <h2>Architecture</h2>
+      <section id="agent-ready">
+        <h2>Make your product agent ready</h2>
         <p>
-          An app is made of a few kinds of definition. The folders of a project
-          are named after them.
+          Agents pick services the way people pick apps. They choose the
+          service with clear commands, clear prices and results a program
+          can read. Reasons why Stelis is a good fit for this:
         </p>
-
-        <Sketch
-          name="blocks"
-          alt="A command reaches its handler, the handler records an event, a process manager reacts with another command, and a projection feeds the page"
-        >
-          How the building blocks pass work to each other.
-        </Sketch>
-
-        <h3>Events record what happened</h3>
+        <ul>
+          <li>
+            <strong>Every command is ready for an agent to call.</strong>{" "}
+            It already has a name, an input schema and a result, so you write
+            no second API for agents.
+          </li>
+          <li>
+            <strong>The agent gets a result it can read.</strong>{" "}
+            A command returns its status and the events it caused.
+          </li>
+          <li>
+            <strong>The agent can recover from a lost reply.</strong>{" "}
+            It reads the log to see what happened before it tries again.
+          </li>
+          <li>
+            <strong>The bill can come from the log.</strong>{" "}
+            The log holds every command a customer sent, so you compute usage
+            from it.
+          </li>
+        </ul>
         <p>
-          An event is a fact with a name and a typed payload, such as{" "}
-          <code>OrderPlaced</code> or <code>InvoiceSent</code>. Stelis appends
-          every event to the log and never changes it. Together the events are
-          the data model of the app. You wrote it down, so nothing in the app
-          has to guess it, an agent included.
-        </p>
-
-        <h3>Commands ask for something to happen</h3>
-        <p>
-          A command has exactly one handler. The handler checks your rules,
-          then records events or rejects the command. A button on a page, a
-          script and an agent all send the same command and meet the same
-          rules.
-        </p>
-        <p>
-          A query is the read-only counterpart. Its handler answers and the log
-          records nothing.
-        </p>
-
-        <h3>Process managers react</h3>
-        <p>
-          A process manager runs when an event arrives or on a cron schedule,
-          and sends commands. These are the triggers you would otherwise wire
-          up by hand.
-        </p>
-
-        <h3>Projections hold the state</h3>
-        <p>
-          A projection folds events into state with a pure reducer. Open
-          orders, this week's output and the unread count are all projections.
-          Handlers read them to check rules and pages read them to draw. When a
-          query needs a real database, a read model keeps a SQLite database up
-          to date from the events.
-        </p>
-
-        <h3>Pages show it</h3>
-        <p>
-          A page is a React app that Stelis serves. It folds projections in the
-          browser and receives each new log entry over one WebSocket, so the
-          screen changes when a colleague or a bot records something.
-        </p>
-
-        <h3>Plugins connect other apps</h3>
-        <p>
-          A plugin adds another service's commands and events to yours. The
-          Google Calendar plugin reads calendar events. The Discord plugin
-          sends and receives messages. The OpenRouter plugin generates images.
+          <strong>
+            However, the current version (0.2.0) is not ready to serve outside
+            customers.
+          </strong>{" "}
+          It has no authentication for customers, no separation between them,
+          no rate limits and no billing. That work is in progress.
         </p>
       </section>
 
       <section id="status">
         <h2>Status</h2>
         <p>
-          Stelis is at version 0.1 and MIT licensed. The API has no
-          authentication and is meant for local use. Commands and process
-          managers that are in flight when the server stops do not resume.
-        </p>
-        <p>
-          <a href="architecture.html">Architecture</a> explains the log, the
-          layers of the code and how machines share the work.{" "}
-          <a href="getting-started.html">Getting started</a> creates a project
-          from a template in five commands.
+          Stelis is at version 0.2 and MIT licensed. The API has no
+          authentication yet, so for now it is meant for local use. Commands
+          and process managers that are in flight when the server stops do not
+          resume.
         </p>
       </section>
     </Layout>

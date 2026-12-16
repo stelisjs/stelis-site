@@ -2,28 +2,33 @@ export type Example = {
   slug: string;
   title: string;
   text: string;
+  // A real app of this kind. Its screenshot stands in for the preview of the
+  // walkthrough, and the example links to its repository.
+  app?: { name: string; url: string; preview: string; width: number; height: number };
 };
 
 export const examples: Example[] = [
   {
     slug: "release-channel",
     title: "Grokbot alternative",
-    text: "Bots in three repositories share one chat channel. Ask one for the release notes, and the others write the upgrade guide and the launch page from its file.",
+    text: "Botdesk is an open-source alternative to Grok Bot, built on Stelis. Every bot is a Claude Code session on your own machine, and bots can work in apps as well as in chat.",
+    app: {
+      name: "Botdesk",
+      url: "https://github.com/stelisjs/botdesk",
+      preview: "previews/botdesk.png",
+      width: 1600,
+      height: 1058,
+    },
   },
   {
     slug: "invoices",
-    title: "Invoice approval",
-    text: "An agent fills in a supplier's invoice with the same commands as the clerk's buttons, so the handler rejects its VAT mistake as it would reject hers. Only the approver can approve it.",
+    title: "Invoicing app",
+    text: "A collaborative invoicing app where bots work alongside people and explain what happened and why by checking the log.",
   },
   {
     slug: "personal-dashboard",
     title: "Private dashboard",
-    text: "A dashboard online plans Tom's day and watches his health and his money. His calendars, mail, records and the model stay on his Mac, and only what the bot concluded reaches the log.",
-  },
-  {
-    slug: "house-file",
-    title: "House file",
-    text: "A household tracks what is due and what broke in an app online. The manuals, invoices and warranties stay on one laptop, where the app's bot reads them to answer questions.",
+    text: "A personal dashboard where a bot reads your calendars, mail and records on your own computer, and only its conclusions go online.",
   },
   {
     slug: "sourdough",

@@ -1,12 +1,12 @@
 import { Flower } from "lucide-react";
 import { useEffect, type ReactNode } from "react";
 
-export type PageId = "home" | "architecture" | "getting-started";
+export type PageId = "home" | "getting-started" | "contact";
 
 const pages: Array<{ id: PageId; href: string; label: string }> = [
   { id: "home", href: "index.html", label: "Stelis" },
-  { id: "architecture", href: "architecture.html", label: "Architecture" },
   { id: "getting-started", href: "getting-started.html", label: "Getting started" },
+  { id: "contact", href: "contact.html", label: "Contact" },
 ];
 
 export function Layout({
@@ -34,7 +34,7 @@ export function Layout({
             <a key={id} href={href} aria-current={id === page ? "page" : undefined}>
               {label}
             </a>,
-            id === page && (
+            id === page && sections.length > 0 && (
               <div key="sections" className="sub">
                 {sections.map(([section, title]) => (
                   <a key={section} href={`#${section}`}>
@@ -44,7 +44,7 @@ export function Layout({
               </div>
             ),
           ])}
-          <a className="ext" href="https://github.com/domagojk/orchideventsourcing">
+          <a className="ext" href="https://github.com/stelisjs/stelis">
             GitHub
           </a>
           <a href="https://www.npmjs.com/package/stelisjs">npm</a>
@@ -53,10 +53,7 @@ export function Layout({
 
       <main>
         {children}
-        <footer>
-          MIT license. Flower icon by{" "}
-          <a href="https://lucide.dev/icons/flower">Lucide</a>.
-        </footer>
+        <footer>MIT license.</footer>
       </main>
     </div>
   );

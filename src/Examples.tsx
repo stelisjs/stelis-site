@@ -92,33 +92,53 @@ export function Examples() {
       <div className="examples">
         {examples.map((example) => (
           <article key={example.slug} className="example">
-            <button
-              type="button"
-              className="example-preview"
-              tabIndex={-1}
-              aria-hidden="true"
-              onClick={() => show(example)}
-            >
-              <img
-                src={`previews/${example.slug}.webp`}
-                alt=""
-                width={1600}
-                height={1000}
-                loading="lazy"
-              />
-            </button>
+            {example.app === undefined ? (
+              <button
+                type="button"
+                className="example-preview"
+                tabIndex={-1}
+                aria-hidden="true"
+                onClick={() => show(example)}
+              >
+                <img
+                  src={`previews/${example.slug}.webp`}
+                  alt=""
+                  width={1600}
+                  height={1000}
+                  loading="lazy"
+                />
+              </button>
+            ) : (
+              <a className="example-preview" href={example.app.url} tabIndex={-1} aria-hidden="true">
+                <img
+                  src={example.app.preview}
+                  alt=""
+                  width={example.app.width}
+                  height={example.app.height}
+                  loading="lazy"
+                />
+              </a>
+            )}
             <div>
               <h3>{example.title}</h3>
               <p>{example.text}</p>
-              <button
-                type="button"
-                className="example-open"
-                aria-label={`Open the walkthrough: ${example.title}`}
-                onClick={() => show(example)}
-              >
-                <Play size={13} aria-hidden="true" />
-                Open the walkthrough
-              </button>
+              <div className="example-links">
+                {example.app !== undefined && (
+                  <a className="example-open" href={example.app.url}>
+                    <ExternalLink size={13} aria-hidden="true" />
+                    {example.app.name} on GitHub
+                  </a>
+                )}
+                <button
+                  type="button"
+                  className="example-open"
+                  aria-label={`Open the walkthrough: ${example.title}`}
+                  onClick={() => show(example)}
+                >
+                  <Play size={13} aria-hidden="true" />
+                  Open the walkthrough
+                </button>
+              </div>
             </div>
           </article>
         ))}
