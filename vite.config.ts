@@ -5,7 +5,6 @@ import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
 const root = import.meta.dirname;
-const stelis = join(root, "../orchideventsourcing");
 
 const examples = readdirSync(join(root, "examples")).filter((name) =>
   existsSync(join(root, "examples", name, "index.html")),
@@ -15,7 +14,7 @@ export default defineConfig({
   base: "./",
   plugins: [react(), tailwindcss()],
   resolve: { dedupe: ["react", "react-dom"] },
-  server: { port: 4400, strictPort: true, fs: { allow: [root, stelis] } },
+  server: { port: 4400, strictPort: true },
   build: {
     rollupOptions: {
       input: {

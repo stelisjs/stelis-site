@@ -1,0 +1,4 @@
+minimumReleaseAgeExclude:
+  - stelisjs@0.2.0
+allowBuilds:
+  node-pty: false

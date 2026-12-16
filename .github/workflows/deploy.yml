@@ -18,39 +18,17 @@ jobs:
     steps:
       - name: Check out the site
         uses: actions/checkout@v7
-        with:
-          path: stelis-site
-
-      # package.json links stelisjs from ../orchideventsourcing, so the library
-      # is checked out next to the site under that name and built first.
-      - name: Check out stelisjs
-        uses: actions/checkout@v7
-        with:
-          repository: stelisjs/stelis
-          path: orchideventsourcing
 
       - name: Install pnpm
         uses: pnpm/action-setup@v6
-        with:
-          package_json_file: orchideventsourcing/package.json
 
       - name: Install Node
         uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: pnpm
-          cache-dependency-path: |
-            stelis-site/pnpm-lock.yaml
-            orchideventsourcing/pnpm-lock.yaml
-
-      - name: Build stelisjs
-        working-directory: orchideventsourcing
-        run: |
-          pnpm install --frozen-lockfile
-          pnpm build
 
       - name: Build the site
-        working-directory: stelis-site
         run: |
           pnpm install --frozen-lockfile
           pnpm build
@@ -58,7 +36,7 @@ jobs:
       - name: Upload the site
         uses: actions/upload-pages-artifact@v5
         with:
-          path: stelis-site/dist
+          path: dist
 
   deploy:
     needs: build

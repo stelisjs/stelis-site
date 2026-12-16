@@ -1,6 +1,6 @@
 # Stelis site
 
-The landing page of Stelis. `stelisjs` is linked from `../orchideventsourcing`, which must be checked out there and built with `pnpm build`.
+The landing page of Stelis.
 
 ```
 pnpm install
