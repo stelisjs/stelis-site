@@ -96,10 +96,7 @@ pnpm typecheck`}</Code>
 
       <section id="status">
         <h2>Status</h2>
-        <p>
-          Stelis is at version 0.2 and MIT licensed. Commands and process
-          managers that are in flight when the server stops do not resume.
-        </p>
+        <p>Stelis is at version 0.2 and MIT licensed.</p>
       </section>
     </Layout>
   );
