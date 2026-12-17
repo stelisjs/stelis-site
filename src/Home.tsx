@@ -143,9 +143,7 @@ export function Home() {
         <h2>Status</h2>
         <p>
           Stelis is at version 0.2 and MIT licensed. The API has no
-          authentication yet, so for now it is meant for local use. Commands
-          and process managers that are in flight when the server stops do not
-          resume.
+          authentication yet, so for now it is meant for local use.
         </p>
       </section>
     </Layout>
