@@ -204,15 +204,15 @@ export function LogFlow() {
               causes.map(([entry, cause]) => (
                 <Arrow
                   key={entry}
-                  from={[616, middle(entry) - 6]}
-                  to={[618, middle(cause) + 4 + (entry - cause - 1) * 4]}
-                  bend={-4 - (entry - cause) * 9}
+                  from={[344, middle(entry) - 6]}
+                  to={[342, middle(cause) + 4 + (entry - cause - 1) * 4]}
+                  bend={4 + (entry - cause) * 9}
                   state="live"
                 />
               ))}
             {step === CAUSES && (
               <g className="sk-pop">
-                <Text x={668} y={258} size={16} live>
+                <Text x={308} y={284} size={24} anchor="end" live>
                   caused by
                 </Text>
               </g>
